@@ -14,7 +14,7 @@ export function MoreWork() {
             <p className={home.eyebrow}>0{index + 2} / {project.category}</p>
             <h3>{project.name}</h3>
             <p className={styles.projectSummary}>{project.summary}</p>
-            <Link href={`/projects/${project.slug}`} className={home.textLink} aria-label={`View ${project.name} case study`}>View case study <span aria-hidden="true">↗</span></Link>
+            <Link href={`/projects/${project.slug}`} className={home.textLink}>View {project.name} case study <span aria-hidden="true">↗</span></Link>
           </div>
         </article>
       ))}

@@ -1,44 +1,8 @@
-# Tanmay Jain — Portfolio
+# Tanmay Jain — The Human Signal
 
-A responsive portfolio for Tanmay Jain, a CSE (AI & ML) undergraduate building applied AI products. It presents selected work, experience, credentials, and contact information.
+A story-driven portfolio for a Computer Science and Engineering undergraduate specializing in Artificial Intelligence and Machine Learning. The site presents selected projects, engineering practice, professional experience, leadership, credentials, and contact information.
 
-## Creative direction
-
-The design pairs a dark canvas and cyan accents with large typography, editorial spacing, and restrained motion. Project visuals illustrate the work, and Quill’s interactive architecture traces its public backend modules.
-
-## Preview
-
-![Desktop home preview](docs/desktop-home.png)
-
-<img src="docs/phone-home.png" alt="Phone home preview" width="240" />
-
-Run the project locally to explore the interactive device preview at `/preview.html`. A production website URL has not been confirmed.
-
-## Features
-
-- Responsive Home, Work, Experience & Achievements, About, and Contact sections
-- Dedicated case studies for Quill, ExamSaarthi, Vasool, and Leo
-- Interactive Quill architecture with links to the corresponding source modules
-- Public résumé download and professional contact links
-- Reduced-motion support, keyboard navigation, and a skip link
-- Page metadata, structured profile data, and optional sitemap generation
-
-## Stack
-
-Next.js, React, TypeScript, SCSS Modules, and GSAP. Fonts are bundled through Fontsource.
-
-## Project structure
-
-```text
-src/app/          Next.js pages, metadata routes, and global styles
-src/components/   Portfolio sections and case study components
-src/data/         Public profile and project content
-src/styles/       Shared SCSS tokens
-public/           Images, public résumé, and local preview utility
-docs/             Approved home preview captures
-```
-
-## Installation and development
+## Run locally
 
 Use Node.js 20.9 or newer and npm.
 
@@ -47,32 +11,39 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000` or `http://localhost:3000/preview.html` for the desktop and phone preview controls.
+Open http://localhost:3000. The device preview remains available at /preview.html.
 
-## Production build
+## Checks
 
 ```sh
 npm run typecheck
+npm run lint
 npm run build
-npm start
 ```
 
-The project has no separate lint script. CI installs dependencies, checks types, and builds the application.
+Run `npm start` after building to serve the production application locally. CI runs the same checks.
 
-## Environment
+## Structure
 
-The site runs without environment variables. To generate absolute sitemap and discovery URLs, copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin before building.
+- `src/app/` contains App Router pages, metadata, and discovery routes.
+- `src/components/` contains the portfolio sections, case studies, and architecture explorer.
+- `src/data/` contains profile, experience, credentials, project content, and discovery helpers.
+- `src/styles/` contains shared SCSS tokens.
+- `public/images/` contains approved portraits, credential imagery, and the social sharing image.
+- `public/documents/` contains the public résumé and the original Bitsquad internship certificate.
 
-## Deployment
+The CampusCrew image is a cropped detail of the supplied ambassador card. The public crop excludes the UID and invite QR code. The Infosys Springboard credential is withheld pending confirmation of the recipient name.
 
-Use a hosting environment that supports Next.js. Install with `npm ci`, build with `npm run build`, and start with `npm start` when using a self-hosted Node.js server. Set the optional site origin in the hosting environment before building. No deployment is configured in this repository.
+## Publishing
 
-## Accessibility and performance
+Set `NEXT_PUBLIC_SITE_URL` to the confirmed HTTPS origin before building. This enables canonical URLs, absolute social sharing images, and sitemap URLs. No production domain has been confirmed. The site can be built without this setting.
 
-The interface includes semantic sections, keyboard-accessible controls, visible focus states, and reduced-motion handling. Local WebP images and bundled fonts keep the visual assets independent of third-party image and font requests.
+Deploy to a host that supports Next.js. Install with `npm ci`, build with `npm run build`, and run `npm start` for a self-hosted Node.js deployment. Hosting and domain configuration remain separate steps.
 
-## Credits and contact
+## Design and accessibility
 
-Portfolio content and approved photographs belong to Tanmay Jain. Project links and credential information are included in the site. Contact [Tanmay on LinkedIn](https://www.linkedin.com/in/tanmay-jain09) or [GitHub](https://github.com/Tanmay-502).
+The site uses locally bundled Space Grotesk, Inter, and IBM Plex Mono, SCSS Modules, and a restrained GSAP entrance. It includes semantic sections, keyboard navigation, visible focus indicators, reduced-motion support, responsive imagery, and a skip link. Project workflow illustrations are labeled as illustrations.
 
-Original portfolio content and personal photographs are reserved. No general reuse license is granted. Third-party dependencies remain subject to their respective licenses.
+## Content and contact
+
+Portraits and portfolio content belong to Tanmay Jain. Contact [Tanmay on LinkedIn](https://www.linkedin.com/in/tanmay-jain09) or [GitHub](https://github.com/Tanmay-502). Third-party dependencies remain subject to their licenses.

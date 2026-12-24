@@ -4,16 +4,16 @@ import { Architecture } from "../../../components/Architecture";
 import { quillRepository, quillSource } from "../../../data/quill";
 import home from "../../../components/Home.module.scss";
 import styles from "../../../components/CaseStudy.module.scss";
+import { pageMetadata } from "../../../data/metadata";
+import { StructuredData } from "../../../components/StructuredData";
 
-export const metadata: Metadata = {
-  title: "Quill case study",
-  description: "A code-grounded look at Quill, a multi-agent RAG document Q&A platform built during Tanmay Jain’s Bitsquad internship.",
-};
+export const metadata: Metadata = pageMetadata("Quill case study", "A code-grounded look at Quill, a multi-agent RAG document Q&A platform built during Tanmay Jain’s Bitsquad internship.", "/projects/quill");
 
 export default function QuillPage() {
   return (
     <main id="main" className={home.page}>
       <div className={styles.casePage}>
+        <StructuredData data={{ "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: "Quill", description: "Multi-agent multilingual document Q&A platform.", codeRepository: quillRepository }} />
         <div className={styles.breadcrumb}><Link href="/#work">← Back to Work</Link><span>Project / 01</span></div>
         <section className={styles.intro}>
           <p className={styles.label}>Applied AI · RAG · Full-stack</p>
@@ -36,7 +36,7 @@ export default function QuillPage() {
           <div className={styles.prose}>
             <p>I worked on Quill during my Bitsquad internship, including its retrieval layer. The implementation combines document chunk embeddings with keyword reranking and source citations.</p>
             <ul className={home.tags} aria-label="Technologies">
-              {["Next.js", "TypeScript", "FastAPI", "Python", "Qdrant", "Groq", "PostgreSQL", "Redis"].map((tag) => <li key={tag}>{tag}</li>)}
+              {["Next.js", "React", "TypeScript", "Python", "FastAPI", "LangChain", "LangGraph", "Qdrant", "PostgreSQL", "Redis", "Sentence Transformers", "Groq · Llama"].map((tag) => <li key={tag}>{tag}</li>)}
             </ul>
           </div>
         </section>
@@ -46,6 +46,13 @@ export default function QuillPage() {
           <p className={styles.archIntro}>The stages below follow the repository’s ingestion, retrieval, reasoning, citation, and persistence code.</p>
           <Architecture />
           <a className={home.textLink} href={quillSource + "backend/api/main.py"} target="_blank" rel="noreferrer">View API orchestration ↗</a>
+        </section>
+        <section className={styles.contentSection}>
+          <div><p className={styles.label}>04 / Reflection</p><h2>What I learned</h2></div>
+          <div className={styles.prose}>
+            <p>Retrieving relevant passages and preserving page metadata are both important when an answer needs to be traceable. Quill combines semantic retrieval with keyword reranking and links responses to source pages.</p>
+            <p>One next step is to evaluate retrieval and citation quality across a broader set of multilingual documents.</p>
+          </div>
         </section>
         <div className={styles.caseEnd}><Link className={home.textLink} href="/#work">← Back to Work</Link></div>
       </div>

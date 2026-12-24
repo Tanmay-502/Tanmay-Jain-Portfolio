@@ -42,3 +42,5 @@
   .flowItem { gap: 6px; }
   .flowItem button { padding: 10px 12px; font-size: 14px; }
 }
+
+.visualCaption { @include t.label; color: t.$muted; margin: -24px 0 24px; }

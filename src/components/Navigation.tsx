@@ -7,9 +7,10 @@ import styles from "./Navigation.module.scss";
 
 const items = [
   ["Home", "home"],
-  ["Work", "work"],
-  ["Experience & Achievements", "experience"],
   ["About", "about"],
+  ["Work", "work"],
+  ["Experience", "experience"],
+  ["Skills", "technical-focus"],
   ["Contact", "contact"],
 ] as const;
 
@@ -17,12 +18,10 @@ export function Navigation() {
   const pathname = usePathname();
   const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
+  const currentActive = pathname === "/" ? active : "work";
 
   useEffect(() => {
-    if (pathname !== "/") {
-      setActive("work");
-      return;
-    }
+    if (pathname !== "/") return;
     let frame = 0;
     const update = () => {
       const threshold = Math.max(110, window.innerHeight * .25);
@@ -38,7 +37,7 @@ export function Navigation() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(update);
     };
-    update();
+    onScroll();
     window.addEventListener("hashchange", update);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -67,8 +66,8 @@ export function Navigation() {
         </button>
         <nav id="main-navigation" aria-label="Main navigation" className={`${styles.nav} ${open ? styles.open : ""}`}>
           {items.map(([label, id]) => (
-            <Link key={id} href={`/#${id}`} className={active === id ? styles.active : undefined}
-              aria-current={active === id ? "location" : undefined}
+            <Link key={id} href={`/#${id}`} className={currentActive === id ? styles.active : undefined}
+              aria-current={currentActive === id ? "location" : undefined}
               onClick={() => { setActive(id); setOpen(false); }}>
               {label}
             </Link>

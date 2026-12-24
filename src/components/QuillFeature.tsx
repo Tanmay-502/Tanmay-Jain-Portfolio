@@ -6,7 +6,7 @@ export function QuillFeature() {
   return (
     <section id="work" className={styles.work} aria-labelledby="work-title">
       <div className={styles.sectionHeading}>
-        <div><p className={styles.eyebrow}>Selected project</p><h2 id="work-title">Work</h2></div>
+        <div><p className={styles.eyebrow}>03 / Selected work</p><h2 id="work-title">What I build</h2></div>
         <span className={styles.index}>04 projects</span>
       </div>
       <article className={styles.feature}>
@@ -26,7 +26,7 @@ export function QuillFeature() {
           <ul className={styles.tags} aria-label="Technologies">
             {["Qdrant", "FastAPI", "Next.js", "Groq"].map((tag) => <li key={tag}>{tag}</li>)}
           </ul>
-          <Link className={styles.textLink} href="/projects/quill" aria-label="View Quill case study">View case study <span aria-hidden="true">↗</span></Link>
+          <Link className={styles.textLink} href="/projects/quill">View Quill case study <span aria-hidden="true">↗</span></Link>
         </div>
       </article>
       <MoreWork />
