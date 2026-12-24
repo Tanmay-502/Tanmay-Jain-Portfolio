@@ -1,0 +1,27 @@
+$void: #08090c;
+$graphite: #15171d;
+$white: #f2f2f0;
+$cyan: #00d9ff;
+$red: #ff315b;
+$muted: #a4a8b2;
+$line: #30333b;
+$display: "Space Grotesk Variable", Arial, sans-serif;
+$body: "Inter Variable", Arial, sans-serif;
+$mono: "IBM Plex Mono", monospace;
+$width: 1440px;
+
+@mixin frame {
+  width: min(100% - 112px, #{$width});
+  margin-inline: auto;
+  @media (max-width: 760px) {
+    width: calc(100% - 40px);
+  }
+}
+
+@mixin label {
+  font-family: $mono;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .06em;
+}

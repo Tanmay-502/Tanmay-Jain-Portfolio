@@ -1,0 +1,45 @@
+@use "../styles/tokens" as t;
+
+.section { border-top: 1px solid t.$line; padding: clamp(46px, 6vw, 94px) 0; }
+.heading { margin-bottom: clamp(30px, 4vw, 62px); }
+.heading h2, .contact h2 {
+  font: 600 clamp(48px, 6vw, 92px)/1.02 t.$display; letter-spacing: -.07em; margin: 10px 0 0;
+}
+.experienceRow, .credentials { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(24px, 4vw, 64px); }
+.experienceRow { border-top: 1px solid t.$line; padding: 28px 0 38px; }
+.label { @include t.label; color: t.$muted; text-transform: uppercase; margin: 0; }
+.experienceRow h3, .credentials h3, .aboutCopy h3, .skills h3 {
+  font: 600 clamp(27px, 3vw, 46px)/1.12 t.$display; letter-spacing: -.05em; margin: 0 0 8px;
+}
+.organization { font-size: 19px; color: t.$white; margin: 0 0 14px; }
+.body { color: t.$muted; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.65; max-width: 760px; margin: 0 0 16px; }
+.credentials { border-top: 1px solid t.$line; padding-top: 30px; }
+.credentials h3 { margin-top: 10px; }
+.credential {
+  display: flex; align-items: center; gap: 18px; min-height: 90px; padding: 16px 0; border-bottom: 1px solid t.$line;
+}
+.credential:first-child { padding-top: 0; }
+.credential h4, .education h4, .skillGroups h4 {
+  font: 600 21px/1.3 t.$display; letter-spacing: -.025em; margin: 5px 0 0;
+}
+.badge { width: 76px; height: 76px; object-fit: contain; flex: 0 0 auto; background: #000; }
+.smallLink { display: inline-block; color: t.$cyan; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; margin-top: 6px; }
+.aboutGrid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+.aboutPhoto { position: relative; aspect-ratio: .95; overflow: hidden; border: 1px solid t.$line; background: t.$graphite; }
+.aboutPhoto img { object-fit: cover; object-position: center 42%; }
+.aboutCopy h3 { margin-bottom: 20px; }
+.education { margin-top: 24px; padding-top: 20px; border-top: 1px solid t.$line; }
+.education .body { margin: 6px 0 0; }
+.skills { margin-top: clamp(32px, 5vw, 76px); padding-top: 24px; border-top: 1px solid t.$line; }
+.skillGroups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 18px; }
+.skillGroups p { color: t.$muted; line-height: 1.5; margin: 5px 0 0; }
+.contact { border-top: 1px solid t.$line; padding: clamp(48px, 7vw, 110px) 0; }
+.contact h2 { font-size: clamp(58px, 8vw, 124px); margin-bottom: 20px; }
+.contactLinks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+@media (max-width: 760px) {
+  .experienceRow, .credentials, .aboutGrid, .skillGroups { grid-template-columns: 1fr; gap: 16px; }
+  .credentials { gap: 10px; }
+  .aboutPhoto { aspect-ratio: 1.15; }
+  .skillGroups { gap: 12px; }
+  .badge { width: 58px; height: 58px; }
+}

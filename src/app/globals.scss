@@ -1,0 +1,17 @@
+@use "../styles/tokens" as t;
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; background: t.$void; color: t.$white; font-family: t.$body; -webkit-font-smoothing: antialiased; }
+button, a { font: inherit; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid t.$cyan; outline-offset: 5px; }
+img { max-width: 100%; }
+::selection { background: t.$cyan; color: t.$void; }
+.skipLink { position: fixed; z-index: 100; top: 8px; left: 8px; padding: 12px; background: t.$cyan; color: t.$void; transform: translateY(-160%); }
+.skipLink:focus { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

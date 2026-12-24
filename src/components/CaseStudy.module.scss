@@ -1,0 +1,44 @@
+@use "../styles/tokens" as t;
+
+.casePage { padding: 30px 0 60px; }
+.breadcrumb { display: flex; justify-content: space-between; align-items: center; color: t.$muted; @include t.label; }
+.breadcrumb a, .stageDetail a { color: t.$cyan; }
+.intro { padding: clamp(42px, 6vw, 90px) 0 42px; border-bottom: 1px solid t.$line; }
+.label { @include t.label; color: t.$muted; text-transform: uppercase; margin: 0; }
+.intro h1 { font: 600 clamp(80px, 15vw, 220px)/.9 t.$display; letter-spacing: -.085em; margin: 22px 0; }
+.intro h1.projectTitle { font-size: clamp(54px, 11vw, 160px); overflow-wrap: anywhere; }
+.subtitle { font: 500 clamp(25px, 3.1vw, 48px)/1.15 t.$display; letter-spacing: -.04em; margin: 0; max-width: 850px; }
+.introBottom { margin-top: 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.introBottom p, .prose, .archIntro, .stageDetail p:not(.label) { color: t.$muted; font-size: 17px; line-height: 1.65; }
+.contentSection { display: grid; grid-template-columns: .7fr 1.3fr; gap: 40px; padding: clamp(32px, 4vw, 64px) 0; border-bottom: 1px solid t.$line; }
+.contentSection h2, .archSection h2 { font: 600 clamp(38px, 4.5vw, 68px)/1.05 t.$display; letter-spacing: -.06em; margin: 10px 0 0; }
+.prose { max-width: 800px; }
+.prose p { margin: 0 0 14px; }
+.archSection { padding: clamp(36px, 5vw, 80px) 0; }
+.archIntro { max-width: 720px; }
+.architecture { padding: clamp(18px, 3vw, 44px); background: t.$graphite; border: 1px solid t.$line; margin: 28px 0; }
+.archHeader { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid t.$line; padding-bottom: 18px; }
+.archHeader span:first-child { font: 600 24px t.$display; }
+.archHeader span:last-child { @include t.label; color: t.$muted; align-self: center; }
+.flowGroup { margin-top: 22px; }
+.flow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.flowItem { display: flex; align-items: center; gap: 8px; }
+.flowItem button { border: 1px solid t.$line; color: t.$white; background: t.$void; padding: 12px 16px; }
+.flowItem button[aria-pressed="true"] { border-color: t.$cyan; color: t.$cyan; }
+.arrow { color: t.$cyan; }
+.stageDetail { margin-top: 24px; padding-top: 20px; border-top: 1px solid t.$line; max-width: 800px; }
+.stageDetail h3 { font: 600 28px t.$display; margin: 8px 0; }
+.stageDetail p:not(.label) { margin: 0 0 12px; }
+.stageDetail a { font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.screenshotPlaceholder { border: 1px dashed t.$line; padding: 24px; color: t.$muted; }
+.screenshotPlaceholder p:not(.label) { color: t.$white; font-size: 20px; margin: 8px 0; }
+.screenshotPlaceholder span { font-size: 14px; }
+.caseEnd { margin-top: 36px; }
+@media (max-width: 760px) {
+  .introBottom { align-items: flex-start; flex-direction: column; }
+  .contentSection { grid-template-columns: 1fr; gap: 16px; }
+  .archHeader { flex-wrap: wrap; }
+  .flow { gap: 6px; }
+  .flowItem { gap: 6px; }
+  .flowItem button { padding: 10px 12px; font-size: 14px; }
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tanmay Jain · Device preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #101218; color: #f2f2f0; font: 15px/1.5 system-ui, sans-serif; }
+    header { padding: 24px clamp(18px, 3vw, 48px); border-bottom: 1px solid #343740; display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    h1 { font-size: 23px; letter-spacing: -.04em; margin: 0; }
+    .controls, .modes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button, select, a { font: inherit; color: inherit; }
+    button, select { border: 1px solid #454953; background: #1a1d24; padding: 9px 13px; }
+    button { cursor: pointer; }
+    button[aria-pressed="true"] { border-color: #00d9ff; color: #00d9ff; }
+    main { padding: 24px clamp(18px, 3vw, 48px) 48px; }
+    .devices { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); gap: 24px; align-items: start; }
+    .device { min-width: 0; }
+    .deviceHead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 10px; color: #adb2bd; font-size: 13px; }
+    .deviceHead a { color: #00d9ff; }
+    .viewport { position: relative; overflow: hidden; background: #08090c; outline: 1px solid #414550; }
+    iframe { display: block; border: 0; transform-origin: top left; background: #08090c; }
+    .devices[data-mode="desktop"], .devices[data-mode="phone"] { grid-template-columns: 1fr; }
+    .devices[data-mode="desktop"] .phone, .devices[data-mode="phone"] .desktop { display: none; }
+    .devices[data-mode="phone"] .phone { width: min(390px, 100%); margin: auto; }
+    :focus-visible { outline: 2px solid #00d9ff; outline-offset: 3px; }
+    @media(max-width: 760px) {
+      .devices { grid-template-columns: 1fr; }
+      .phone { width: min(390px, 100%); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Portfolio device preview</h1>
+    <div class="controls">
+      <label for="page">Page</label>
+      <select id="page">
+        <option value="/">Home</option>
+        <option value="/#work">Work</option>
+        <option value="/#experience">Experience &amp; Achievements</option>
+        <option value="/#about">About</option>
+        <option value="/#contact">Contact</option>
+        <option value="/projects/quill">Quill</option>
+        <option value="/projects/examsaarthi">ExamSaarthi</option>
+        <option value="/projects/vasool">Vasool</option>
+        <option value="/projects/leo">Leo</option>
+      </select>
+      <div class="modes" aria-label="Device views">
+        <button data-mode="both" aria-pressed="true">Both</button>
+        <button data-mode="desktop" aria-pressed="false">Desktop</button>
+        <button data-mode="phone" aria-pressed="false">Phone</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="devices" data-mode="both">
+      <section class="device desktop">
+        <p class="deviceHead"><span>Desktop · 1440 × 900</span><a href="/" target="_blank" rel="noreferrer">Open page ↗</a></p>
+        <div class="viewport" data-width="1440" data-height="900"><iframe title="Desktop portfolio preview" src="/"></iframe></div>
+      </section>
+      <section class="device phone">
+        <p class="deviceHead"><span>Phone · 390 × 844</span><a href="/" target="_blank" rel="noreferrer">Open page ↗</a></p>
+        <div class="viewport" data-width="390" data-height="844"><iframe title="Phone portfolio preview" src="/"></iframe></div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const devices = document.querySelector(".devices");
+    const viewports = [...document.querySelectorAll(".viewport")];
+    function fit() {
+      for (const view of viewports) {
+        const width = Number(view.dataset.width);
+        const height = Number(view.dataset.height);
+        const available = view.parentElement.getBoundingClientRect().width;
+        if (!available) continue;
+        const scale = Math.min(1, available / width);
+        const frame = view.querySelector("iframe");
+        frame.style.width = width + "px";
+        frame.style.height = height + "px";
+        frame.style.transform = "scale(" + scale + ")";
+        view.style.width = width * scale + "px";
+        view.style.height = height * scale + "px";
+      }
+    }
+    const observer = new ResizeObserver(fit);
+    document.querySelectorAll(".device").forEach(el => observer.observe(el));
+    document.querySelectorAll("[data-mode]").forEach(button => {
+      if (button.tagName !== "BUTTON") return;
+      button.addEventListener("click", () => {
+        devices.dataset.mode = button.dataset.mode;
+        document.querySelectorAll("button[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+        fit();
+      });
+    });
+    function showPage(path) {
+      document.querySelectorAll("iframe").forEach(frame => { frame.src = path; });
+      document.querySelectorAll(".deviceHead a").forEach(link => { link.href = path; });
+    }
+    document.querySelector("#page").addEventListener("change", event => {
+      showPage(event.target.value);
+    });
+    const query = new URLSearchParams(location.search);
+    const mode = query.get("device");
+    if (["both", "desktop", "phone"].includes(mode)) {
+      devices.dataset.mode = mode;
+      document.querySelectorAll("button[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+    }
+    const page = query.get("page");
+    const option = [...document.querySelector("#page").options].find(o => o.value === page);
+    if (option) {
+      document.querySelector("#page").value = option.value;
+      showPage(option.value);
+    }
+    fit();
+  </script>
+</body>
+</html>
