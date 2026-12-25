@@ -1,6 +1,7 @@
 import { credentials, education, experience, leadership, profile, siteOrigin, skillGroups } from "./profile";
 import { projects } from "./projects";
 import { quillRepository } from "./quill";
+import { hackathons, statusLabels } from "./hackathons";
 
 export function discoveryText(full: boolean) {
   const origin = siteOrigin();
@@ -17,6 +18,8 @@ export function discoveryText(full: boolean) {
     "## Projects",
     `- [Quill](${path("/projects/quill")}) — Multi-agent multilingual document Q&A with citations. [Repository](${quillRepository})`,
     ...projects.map(p => `- [${p.name}](${path(`/projects/${p.slug}`)}) — ${p.summary}${p.repository ? ` [Repository](${p.repository})` : ""}`),
+    "", "## Hackathons & Competitions",
+    ...hackathons.map(event => `- ${event.name} — ${statusLabels[event.status]}. ${event.organization}${event.date ? `, ${event.date}` : ""}. ${event.description}${event.project ? ` Project: ${event.project}.` : ""}${event.team ? ` Team: ${event.team}.` : ""}${event.certificate ? ` Certificate: ${path(event.certificate)}.` : ""}${event.repository ? ` Repository: ${event.repository}.` : ""}`),
     "", "## Certifications",
     ...credentials.map(c => `- ${c.title}, ${c.issuer}, ${c.date}`),
   ];

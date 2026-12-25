@@ -32,6 +32,8 @@ Run `npm start` after building to serve the production application locally. CI r
 - `public/images/` contains approved portraits, credential imagery, and the social sharing image.
 - `public/documents/` contains the public résumé and the original Bitsquad internship certificate.
 
+Competition records live in `src/data/hackathons.ts`. Their certificates are in `public/documents/hackathons/`. The public CampusCrew quiz copy has its invitation codes redacted. The other four PDFs retain their supplied content.
+
 The CampusCrew image is a cropped detail of the supplied ambassador card. The public crop excludes the UID and invite QR code. The Infosys Springboard credential is withheld pending confirmation of the recipient name.
 
 ## Publishing

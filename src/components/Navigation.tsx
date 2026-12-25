@@ -10,6 +10,7 @@ const items = [
   ["About", "about"],
   ["Work", "work"],
   ["Experience", "experience"],
+  ["Competitions", "hackathons"],
   ["Skills", "technical-focus"],
   ["Contact", "contact"],
 ] as const;

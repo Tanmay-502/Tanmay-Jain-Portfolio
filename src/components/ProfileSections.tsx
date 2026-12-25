@@ -42,18 +42,25 @@ export function Experience() {
           </div>
         </article>
       </div>
+    </section>
+  );
+}
+
+export function AchievementsAndCertifications() {
+  return (
+    <section className={styles.section} aria-label="Achievements and certifications">
       <div className={styles.milestones}>
         <p className={home.eyebrow}>Achievements</p>
-        <h3>Milestones</h3>
+        <h2>Milestones</h2>
         {milestones.map(item => (
           <article className={styles.milestone} key={item.title}>
-            <div><h4>{item.title}</h4><p className={styles.body}>{item.context}</p></div>
+            <div><h3>{item.title}</h3><p className={styles.body}>{item.context}</p></div>
             <a className={styles.smallLink} href={item.link}>{item.label} ↗</a>
           </article>
         ))}
       </div>
       <div className={styles.credentials}>
-        <div><p className={home.eyebrow}>Credentials</p><h3>Certifications &amp; training</h3></div>
+        <div><p className={home.eyebrow}>Credentials</p><h2>Certifications &amp; training</h2></div>
         <div className={styles.credentialList}>
           {credentials.map((credential) => (
             <article className={styles.credential} key={credential.title}>
@@ -62,7 +69,7 @@ export function Experience() {
               )}
               <div>
                 <p className={styles.label}>{credential.issuer} / {credential.date}</p>
-                <h4>{credential.title}</h4>
+                <h3>{credential.title}</h3>
                 {"link" in credential && credential.link && <a className={styles.smallLink} href={credential.link} target="_blank" rel="noreferrer">Verify credential ↗</a>}
               </div>
             </article>

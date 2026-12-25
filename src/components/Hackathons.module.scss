@@ -1,0 +1,38 @@
+@use "../styles/tokens" as t;
+
+.section { border-top: 1px solid t.$line; padding: clamp(46px, 6vw, 94px) 0; }
+.heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+.heading h2 { font: 600 clamp(42px, 5.7vw, 88px)/1.02 t.$display; letter-spacing: -.07em; margin: 10px 0 0; }
+.count, .meta, .number, .status, .details dt { @include t.label; }
+.count { color: t.$muted; white-space: nowrap; margin: 0 0 5px; }
+.subtitle { color: t.$muted; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.5; max-width: 740px; margin: 18px 0 clamp(28px, 4vw, 60px); }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.entry { min-width: 0; }
+.card { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(150px, 210px); align-items: start; gap: clamp(14px, 2.3vw, 36px); padding: clamp(20px, 2.5vw, 38px); border: 1px solid t.$line; background: t.$graphite; }
+.number { color: t.$cyan; border-top: 2px solid t.$cyan; padding-top: 8px; }
+.meta { color: t.$muted; text-transform: uppercase; margin: 0; }
+.meta span { color: t.$cyan; padding: 0 3px; }
+.content h3 { font: 600 clamp(25px, 2.8vw, 42px)/1.12 t.$display; letter-spacing: -.05em; margin: 9px 0 6px; }
+.organization { color: t.$white; font-size: 16px; line-height: 1.5; margin: 0 0 10px; }
+.description { color: t.$muted; font-size: 16px; line-height: 1.6; max-width: 760px; margin: 0; }
+.details { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 14px 0 0; }
+.details div { display: flex; align-items: baseline; gap: 8px; }
+.details dt { color: t.$muted; text-transform: uppercase; }
+.details dd { margin: 0; color: t.$white; font-size: 15px; }
+.evidence { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.status { color: t.$muted; border: 1px solid t.$line; padding: 6px 10px; margin: 0; }
+.excellence { color: t.$cyan; border-color: t.$cyan; }
+.actions { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.actions a, .repo { color: t.$cyan; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .card { grid-template-columns: 36px minmax(0, 1fr); }
+  .evidence { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .actions { flex-direction: row; flex-wrap: wrap; gap: 10px 16px; }
+}
+@media (max-width: 600px) {
+  .heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .heading h2 { font-size: clamp(39px, 11vw, 62px); overflow-wrap: anywhere; }
+  .card { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .number { width: 36px; }
+  .evidence { grid-column: 1; }
+}
